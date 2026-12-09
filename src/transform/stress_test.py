@@ -11,7 +11,7 @@ from src.transform.features import calculate_ltv
 
 def run_stress_test_simulation(db_path: str = "automated_defi_risk.db"):
     print("=" * 60)
-    print("🧪 RUNNING DEFI PRICE SHOCK STRESS TEST SIMULATION")
+    print("RUNNING DEFI PRICE SHOCK STRESS TEST SIMULATION")
     print("=" * 60)
 
     conn = sqlite3.connect(db_path)
@@ -64,7 +64,7 @@ def run_stress_test_simulation(db_path: str = "automated_defi_risk.db"):
     results_df.to_sql("stress_test_simulation", conn, if_exists="replace", index=False)
     conn.close()
 
-    print(f"\n✅ Simulation Completed & Persisted to Table 'stress_test_simulation' in {db_path}!")
+    print(f"\n Simulation Completed & Persisted to Table 'stress_test_simulation' in {db_path}!")
     return results_df
 
 
