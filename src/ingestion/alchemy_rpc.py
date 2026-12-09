@@ -1,6 +1,8 @@
 import os
+import time
 import logging
 from typing import Any
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 from dotenv import load_dotenv
 
@@ -21,7 +23,7 @@ def get_rpc_url() -> str:
     return f"https://eth-mainnet.g.alchemy.com/v2/{api_key}"
 
 
-def call_json_rpc(method: str, params: list) -> Any:
+def call_json_rpc(method: str, params: list, max_retries: int = 3) -> Any:
     url = get_rpc_url()
     payload = {
         "jsonrpc": "2.0",
@@ -29,12 +31,24 @@ def call_json_rpc(method: str, params: list) -> Any:
         "method": method,
         "params": params
     }
-    response = requests.post(url, json=payload, timeout=10)
-    response.raise_for_status()
-    data = response.json()
-    if "error" in data:
-        raise RuntimeError(f"RPC Error: {data['error']}")
-    return data["result"]
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = requests.post(url, json=payload, timeout=10)
+            if response.status_code == 429:
+                wait_time = 2 ** attempt
+                logger.warning(f"Alchemy 429 rate limit. Retrying in {wait_time}s...")
+                time.sleep(wait_time)
+                continue
+            response.raise_for_status()
+            data = response.json()
+            if "error" in data:
+                raise RuntimeError(f"RPC Error: {data['error']}")
+            return data["result"]
+        except requests.exceptions.RequestException as err:
+            if attempt == max_retries:
+                raise
+            time.sleep(2 ** attempt)
+    raise RuntimeError(f"RPC call {method} failed after {max_retries} retries.")
 
 
 def get_live_gas_price_gwei() -> float:
@@ -90,6 +104,21 @@ def get_aave_user_account_data(wallet_address: str) -> dict:
         "health_factor": health_factor
     }
 
+def fetch_multiple_wallets_threaded(wallet_addresses: list, max_workers: int = 5) -> list:
+    results = []
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        future_to_wallet = {
+            executor.submit(get_aave_user_account_data, addr): addr
+            for addr in wallet_addresses
+        }
+        for future in as_completed(future_to_wallet):
+            addr = future_to_wallet[future]
+            try:
+                data = future.result()
+                results.append(data)
+            except Exception as err:
+                logger.warning(f"Skipping wallet {addr[:10]}... due to error: {err}")
+    return results
 
 if __name__ == "__main__":
     print("--- Testing Alchemy Live Gas Price ---")
