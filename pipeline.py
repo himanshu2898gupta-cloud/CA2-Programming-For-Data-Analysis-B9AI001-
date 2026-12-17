@@ -1,4 +1,5 @@
-﻿import sqlite3
+﻿#Generated with Gemini#
+import sqlite3
 import pandas as pd
 from datetime import datetime, timezone
 
@@ -22,7 +23,7 @@ def run_defi_risk_pipeline():
     wallets_df = pd.read_csv("data/wallets_500.csv")
     wallet_list = wallets_df["wallet"].tolist()
 
-    onchain_data = fetch_multiple_wallets_threaded(wallet_list, max_workers=5)
+    onchain_data = fetch_multiple_wallets_threaded(wallet_list, max_workers=3)
     df = pd.DataFrame(onchain_data)
     df['borrowed_usd'] = df['total_debt_usd']
     df['eth_collateral'] = df['total_collateral_usd'] / eth_price

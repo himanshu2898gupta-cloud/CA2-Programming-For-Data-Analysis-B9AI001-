@@ -1,0 +1,4 @@
+scenario,eth_price_shocked,drop_percent,wallets_at_risk,total_debt_at_risk_usd,simulated_at
+Scenario 1: Mild Market Drop (-15%),1251.11,-15%,111,171809392.94,2026-12-09T19:41:08.058030+00:00
+Scenario 2: Moderate Sell-Off (-25%),1103.92,-25%,163,189634320.32,2026-12-09T19:41:08.063771+00:00
+Scenario 3: Severe Black Swan (-35%),956.73,-35%,221,398841119.84,2026-12-09T19:41:08.068913+00:00
