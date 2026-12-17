@@ -39,6 +39,8 @@ From `pipeline_run_log.csv`:
 - **Automation & Hosting:** Automated on **GitHub Actions** (`.github/workflows/scheduler.yml`) to run unit tests and `pipeline.py` on push/PR and daily (`0 8 * * *`). The dashboard (`app.py`) is deployed on **Streamlit Community Cloud**.
 - **Gap in Days & Timestamps:** GitHub Actions runs on temporary cloud VMs (`ubuntu-latest`), so scheduled runs log on GitHub Actions rather than writing back to the local `automated_defi_risk.db` / `pipeline_run_log.csv` (which only records manual local runs on Nov 25, Nov 27, and Dec 9). Also, GitHub's free-tier cron scheduler queues jobs during peak traffic, causing shifted run times or occasional skipped/batched days.
 
+Live Dashboard: https://aave-v3-defi-risk.streamlit.app/
+
 ## AI-Assisted Functions Summary
 - `src/ingestion/prices.py` (`fetch_with_retry`, `fetch_coingecko_price`, `fetch_defillama_price`, `get_validated_eth_price`): Retry logic and dual-oracle validation.
 - `src/ingestion/alchemy_rpc.py` (`call_json_rpc`, `get_live_gas_price_gwei`, `get_aave_user_account_data`, `fetch_multiple_wallets_threaded`): JSON-RPC calls, hex ABI decoding, and threaded batching.
