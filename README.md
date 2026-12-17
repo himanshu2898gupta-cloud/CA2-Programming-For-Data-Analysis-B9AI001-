@@ -51,4 +51,4 @@ Live Dashboard: https://aave-v3-defi-risk.streamlit.app/
 ## AI Attribution
 I came up with the project idea, overall architecture, data sources, and risk rules, and wrote the core transformation logic (`src/transform/features.py`) and unit tests (`tests/test_features.py`) myself. For the rest of the codebase—including API ingestion (`prices.py`, `alchemy_rpc.py`, `discover_wallets.py`, `aave_events.py`), multithreading integration, pipeline orchestration (`pipeline.py`), stress testing (`stress_test.py`), GitHub Actions setup (`.github/workflows/scheduler.yml`), the Streamlit app (`app.py`), and README structuring—I used Gemini/ChatGpt. All AI-assisted files are marked at the top with comments, and I have reviewed and tested the full pipeline myself.
 
-AI Chat Log: [Gemini](https://gemini.google.com/app/09be894e97c1c385)
+AI Chat Log: [Gemini](https://share.gemini.google/N8VmrD9KUitH)
